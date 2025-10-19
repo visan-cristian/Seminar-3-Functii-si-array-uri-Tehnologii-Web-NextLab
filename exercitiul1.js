@@ -1,25 +1,10 @@
-const words = [
-  "fox",
-  "wolf",
-  "snake",
-  "crocodile",
-  "lion",
-  "cat",
-  "crocodile",
-  "horse",
-];
+const birthYears = [2005, 1990, 2010, 1985, 2000];
 
-const forbiddenWord = "crocodile";
-const minLength = 4;
+const ages = birthYears.map((year) => {
+  const currentYear = new Date().getFullYear();
+  return currentYear - year;
+});
 
-const filterWords = (words, forbiddenWord, minLength) => {
-  const result = words.filter((word) => {
-    if (word !== forbiddenWord && word.length >= minLength) {
-      return true;
-    }
-    return false;
-  });
-  return result;
-};
+const adultAges = ages.filter((age) => age > 18);
 
-console.log(filterWords(words, forbiddenWord, minLength));
+console.log(adultAges);
