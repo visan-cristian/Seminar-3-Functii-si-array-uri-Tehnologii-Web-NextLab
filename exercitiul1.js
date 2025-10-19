@@ -1,10 +1,20 @@
 const birthYears = [2005, 1990, 2010, 1985, 2000];
 
-const ages = birthYears.map((year) => {
+const getAdultAges = (years) => {
   const currentYear = new Date().getFullYear();
-  return currentYear - year;
-});
 
-const adultAges = ages.filter((age) => age > 18);
+  const ages = years.map((year) => {
+    return currentYear - year;
+  });
 
-console.log(adultAges);
+  const adultAges = ages.filter((age) => {
+    if (age > 18) {
+      return true;
+    }
+    return false;
+  });
+
+  return adultAges;
+};
+
+console.log(getAdultAges(birthYears));
